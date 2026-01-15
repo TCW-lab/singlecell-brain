@@ -3,7 +3,7 @@ source('../../utils/r_utils.R')
 library(Seurat)
 options(future.globals.maxSize = 1e9)
 
-out<-'outputs/06-ROSMAP_MIT_snRNA/'
+out<-'../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/'
 
 dlpfc<-readRDS(file = file.path(out,'ROSMAP_MIT_DLPFC_downsampled_representative.rds'))
 
@@ -28,3 +28,12 @@ for(f in rds_files){
  
   
 }
+
+#get all cell metadata
+rds_files<-list.files('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/',
+                      pattern = '.rds',full.names = T)
+
+mtd<-rbindlist(lapply(rds_files,function(f){
+  return(data.table(readRDS(f)@meta.data,keep.rownames = 'cell_id'))
+}))
+fwrite(mtd,'~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/cell_metadata.csv.gz')

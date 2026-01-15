@@ -1,0 +1,43 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ./logs/06D0-simpleaf_index_98pb.log
+#$-pe omp 28
+
+
+#Micromamba environment activation:
+
+micromamba activate simpleaf
+
+
+
+# simpleaf specifics configuration: 
+export ALEVIN_FRY_HOME="$PWD"
+simpleaf set-paths
+ulimit -n 2048
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+simpleaf index --output ~/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_index_98pb --fasta /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/fasta/genome.fa --gtf /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/genes/genes.gtf --rlen 98 --use-piscem --threads 27
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

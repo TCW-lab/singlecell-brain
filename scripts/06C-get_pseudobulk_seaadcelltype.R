@@ -6,14 +6,20 @@ library(stringr)
 library(data.table)
 source('../../utils/r_utils.R')
 
-out<-'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/'
+out<-'../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/'
 dir.create(out)
 #Load additional metadata
 cellDF=read.csv('/projectnb/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Cell_Metadata_ByCell.csv')
 rownames(cellDF)=cellDF$cellID
-sampleDF=fread('outputs/06-ROSMAP_MIT_snRNA/integrated_clinical_metadata.csv')
+sampleDF=fread('../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/integrated_clinical_metadata.csv')
+sampleDF[spanish==1]#4
+sampleDF[race!=1]#2
 
 cellRemoveBool=read.csv('/projectnb/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Outlier_Matrix.csv',row.names=1)
+dim(cellRemoveBool)
+colnames(cellRemoveBool)
+cellRemoveBool[,'sampleOutliers.celltype_proportion_PC1']|>sum()
+cellRemoveBool[,'sampleOutliers.age_death.x']|>sum()
 
 #Get outliers
 finalRemove=apply(cellRemoveBool,1,any)
@@ -74,4 +80,22 @@ for(file in list.files('/projectnb/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics',full
   
 
 }
+
+bulk<-readRDS('../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/Ast_Pseudobulk.rds')
+intersect(bulk$individualID,'R9581837')
+
+files=list.files(out,
+                 pattern = '.rds',full.names = TRUE)
+
+for(file in files){
+  ct=basename(file)|>str_remove('_Pseudobulk.rds')
+  obj<-readRDS(file)
+  
+  fwrite(data.table(data.frame(LayerData(obj,'counts')),keep.rownames = 'gene'),fp(out,ps(ct,'_pseudobulk.csv.gz')))
+  fwrite(obj@meta.data,fp(out,ps(ct,'_meta.csv')))
+  
+}
+
+
+
 

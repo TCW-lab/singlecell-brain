@@ -1,0 +1,269 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ./logs/08A-quant_simpleaf_allsamples.log
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+job_id1=$(qsub -N jX190403.B4.A ./scripts/08Achilds/X190403.B4.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id2=$(qsub -N jX190403.B4.B ./scripts/08Achilds/X190403.B4.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id3=$(qsub -N jX190409.B5.A ./scripts/08Achilds/X190409.B5.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id4=$(qsub -N jX190409.B5.B ./scripts/08Achilds/X190409.B5.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id5=$(qsub -N jX191121.B6 ./scripts/08Achilds/X191121.B6.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id6=$(qsub -N jX191122.B6.R1710143.alone ./scripts/08Achilds/X191122.B6.R1710143.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id7=$(qsub -N jX191122.B6.R1969233.alone ./scripts/08Achilds/X191122.B6.R1969233.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id8=$(qsub -N jX191122.B6.R4078277.alone ./scripts/08Achilds/X191122.B6.R4078277.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id9=$(qsub -N jX191122.B6.R4388056.alone ./scripts/08Achilds/X191122.B6.R4388056.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id10=$(qsub -N jX191122.B6.R6622577.alone ./scripts/08Achilds/X191122.B6.R6622577.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id11=$(qsub -N jX191122.B6.R7090624.alone ./scripts/08Achilds/X191122.B6.R7090624.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id12=$(qsub -N jX191122.B6.R7641350.alone ./scripts/08Achilds/X191122.B6.R7641350.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id13=$(qsub -N jX191122.B6.R9101940.alone ./scripts/08Achilds/X191122.B6.R9101940.alone.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id14=$(qsub -N jX191213.B7.A ./scripts/08Achilds/X191213.B7.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id15=$(qsub -N jX191213.B7.B ./scripts/08Achilds/X191213.B7.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id16=$(qsub -N jX191217.B8.A ./scripts/08Achilds/X191217.B8.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id17=$(qsub -N jX191217.B8.B ./scripts/08Achilds/X191217.B8.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id18=$(qsub -N jX191219.B9.A ./scripts/08Achilds/X191219.B9.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id19=$(qsub -N jX191219.B9.B ./scripts/08Achilds/X191219.B9.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id20=$(qsub -N jX200225.B10.A ./scripts/08Achilds/X200225.B10.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id21=$(qsub -N jX200225.B10.B ./scripts/08Achilds/X200225.B10.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id22=$(qsub -N jX200226.B11.A ./scripts/08Achilds/X200226.B11.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id23=$(qsub -N jX200226.B11.B ./scripts/08Achilds/X200226.B11.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id24=$(qsub -N jX200227.B12.A ./scripts/08Achilds/X200227.B12.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id25=$(qsub -N jX200227.B12.B ./scripts/08Achilds/X200227.B12.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id26=$(qsub -N jX200302.B13.A ./scripts/08Achilds/X200302.B13.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id27=$(qsub -N jX200302.B13.B ./scripts/08Achilds/X200302.B13.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id28=$(qsub -N jX200303.B14.A ./scripts/08Achilds/X200303.B14.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id29=$(qsub -N jX200303.B14.B ./scripts/08Achilds/X200303.B14.B.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id30=$(qsub -N jX200305.B15.A ./scripts/08Achilds/X200305.B15.A.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+
+
+while qstat | grep -w "$job_id1" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job1 have completed."
+
+
+while qstat | grep -w "$job_id2" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job2 have completed."
+
+
+while qstat | grep -w "$job_id3" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job3 have completed."
+
+
+while qstat | grep -w "$job_id4" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job4 have completed."
+
+
+while qstat | grep -w "$job_id5" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job5 have completed."
+
+
+while qstat | grep -w "$job_id6" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job6 have completed."
+
+
+while qstat | grep -w "$job_id7" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job7 have completed."
+
+
+while qstat | grep -w "$job_id8" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job8 have completed."
+
+
+while qstat | grep -w "$job_id9" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job9 have completed."
+
+
+while qstat | grep -w "$job_id10" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job10 have completed."
+
+
+while qstat | grep -w "$job_id11" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job11 have completed."
+
+
+while qstat | grep -w "$job_id12" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job12 have completed."
+
+
+while qstat | grep -w "$job_id13" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job13 have completed."
+
+
+while qstat | grep -w "$job_id14" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job14 have completed."
+
+
+while qstat | grep -w "$job_id15" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job15 have completed."
+
+
+while qstat | grep -w "$job_id16" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job16 have completed."
+
+
+while qstat | grep -w "$job_id17" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job17 have completed."
+
+
+while qstat | grep -w "$job_id18" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job18 have completed."
+
+
+while qstat | grep -w "$job_id19" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job19 have completed."
+
+
+while qstat | grep -w "$job_id20" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job20 have completed."
+
+
+while qstat | grep -w "$job_id21" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job21 have completed."
+
+
+while qstat | grep -w "$job_id22" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job22 have completed."
+
+
+while qstat | grep -w "$job_id23" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job23 have completed."
+
+
+while qstat | grep -w "$job_id24" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job24 have completed."
+
+
+while qstat | grep -w "$job_id25" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job25 have completed."
+
+
+while qstat | grep -w "$job_id26" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job26 have completed."
+
+
+while qstat | grep -w "$job_id27" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job27 have completed."
+
+
+while qstat | grep -w "$job_id28" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job28 have completed."
+
+
+while qstat | grep -w "$job_id29" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job29 have completed."
+
+
+while qstat | grep -w "$job_id30" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job30 have completed."
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

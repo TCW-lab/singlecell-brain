@@ -1,0 +1,68 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ./logs/06Dii-child11.log
+#$-pe omp 16
+
+
+#Modules to load:
+
+module load R/4.2.1
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-10914_8/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2455/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2467/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2479/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4105/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4117/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4129/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4141/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4153/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4165/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4779/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4791/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5029/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5041/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5053/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5934/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5946/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5959/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5971/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5983/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5995/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6007/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6019/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7288/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7308/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7320/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7332/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7494/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8327/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8340/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+Rscript scripts/06Dii-transfer_sea_labels.R ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8352/af_quant  >> ./logs/06Dii-transfer_sea_labels_af_quant.log
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

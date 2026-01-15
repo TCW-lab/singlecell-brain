@@ -1,0 +1,176 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ./logs/D17.8773.log
+#$-pe omp 16
+
+
+#Micromamba environment activation:
+
+micromamba activate simpleaf
+
+
+
+# simpleaf specifics configuration: 
+export ALEVIN_FRY_HOME="$PWD"
+simpleaf set-paths
+ulimit -n 2048
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+echo "----- Processing of D17-8773 -----"
+synapse get -r syn52399615 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399621 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399622 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399632 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399631 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399635 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399634 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52399641 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L002_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L003_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L004_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L002_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L003_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L004_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D17-8773
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L002_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L003_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L003_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L004_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D17-8773_S1_L004_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D17-8773/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D17-8773/af_quant/map.collated.rad
+echo "----- Processing of D19-10914_14 -----"
+synapse get -r syn52392451 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392452 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392454 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392455 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-10914_14
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-10914_14_S14_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-10914_14/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-10914_14/af_quant/map.collated.rad
+echo "----- Processing of D19-2461 -----"
+synapse get -r syn52401597 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52401778 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52401903 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52401970 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52402006 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52402029 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52402005 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52402033 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L002_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L003_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L004_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L002_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L003_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L004_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2461
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L002_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L003_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L003_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L004_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-2461_S1_L004_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2461/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2461/af_quant/map.collated.rad
+echo "----- Processing of D19-4105 -----"
+synapse get -r syn52392804 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392806 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392808 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392812 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4105
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4105_S3_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4105/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4105/af_quant/map.collated.rad
+echo "----- Processing of D19-4135 -----"
+synapse get -r syn52393525 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52393528 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52393530 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52393531 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4135
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4135_S1_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4135/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4135/af_quant/map.collated.rad
+echo "----- Processing of D19-4165 -----"
+synapse get -r syn52393788 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52393789 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52393791 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52393792 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4165
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4165_S31_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4165/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4165/af_quant/map.collated.rad
+echo "----- Processing of D19-4797 -----"
+synapse get -r syn52394065 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394066 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394068 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394069 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4797
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-4797_S29_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4797/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4797/af_quant/map.collated.rad
+echo "----- Processing of D19-5053 -----"
+synapse get -r syn52394344 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394345 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394347 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394352 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5053
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5053_S27_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5053/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5053/af_quant/map.collated.rad
+echo "----- Processing of D19-5952 -----"
+synapse get -r syn52394839 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394843 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394845 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394846 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5952
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5952_S25_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5952/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5952/af_quant/map.collated.rad
+echo "----- Processing of D19-5982 -----"
+synapse get -r syn52396445 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396448 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396447 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396450 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5982
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-5982_S23_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5982/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5982/af_quant/map.collated.rad
+echo "----- Processing of D19-6012 -----"
+synapse get -r syn52394558 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394563 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394567 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52394569 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6012
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-6012_S21_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6012/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6012/af_quant/map.collated.rad
+echo "----- Processing of D19-7307 -----"
+synapse get -r syn52396670 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396679 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396682 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396688 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7307
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7307_S28_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7307/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7307/af_quant/map.collated.rad
+echo "----- Processing of D19-7337 -----"
+synapse get -r syn52396989 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396996 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52396997 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52397002 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7337
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-7337_S26_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7337/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7337/af_quant/map.collated.rad
+echo "----- Processing of D19-8339 -----"
+synapse get -r syn52392653 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392654 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392656 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+synapse get -r syn52392657 --downloadLocation /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs/
+simpleaf quant --reads1 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L001_R1_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L002_R1_001.fastq.gz --reads2 /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L001_R2_001.fastq.gz,/projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L002_R2_001.fastq.gz --threads 16 --index /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index --chemistry 10xv3 --resolution cr-like --unfiltered-pl --expected-ori fw --t2g-map /projectnb/tcwlab/RefData/10XGenomics/refdata-gex-GRCh38-2020-A/simpleaf_91bp//index/t2g_3col.tsv --output ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8339
+rm /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L001_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L001_R2_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L002_R1_001.fastq.gz /projectnb//tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/snRNA-seq/fastqs//D19-8339_S1_L002_R2_001.fastq.gz
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8339/af_map/map.rad
+rm ../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8339/af_quant/map.collated.rad
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

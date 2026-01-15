@@ -32,8 +32,8 @@ mtctf[,med.n_tot_fragment.ct:=sum(med.n_tot_fragment.ct*n.ct/n.nuclei),
       by=.(individualID,main_cell_type)]
 mtctf[,med.tss.enrich.ct:=sum(med.tss.enrich.ct*n.ct/n.nuclei),
       by=.(individualID,main_cell_type)]
-mtctf<-unique(mtctf[,-c('libraryID','n.ct')],by=c('individualID','main_cell_type'))
-
+mtctf<-unique(mtctf[,-c('n.ct')],by=c('individualID','main_cell_type'))
+fwrite(mtctf,'outputs/04-ROSMAP_MIT_ATAC/all_final_ATACseq_nuclei_main_cell_type_level_qc.csv.gz')
 #n peaks n samples
 pseudo<-readRDS('outputs/04-ROSMAP_MIT_ATAC/pseudobulk_data/Astro.rds')
 pseudo[[]]
@@ -79,7 +79,7 @@ ggplot(mtctf[n.nuclei>50])+
 #put in ftp
 
 #sanity check
-mtctf[main_cell_type=='Astro'],
+mtctf[main_cell_type=='Astro']
 
 
 #samples removed ?

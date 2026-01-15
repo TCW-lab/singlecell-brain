@@ -843,17 +843,25 @@ length(unique(peaks_dt$peak_id))#491503 - 318278 = 173k new peak
 fwrite(peaks_dt,fp(out,"perDonorGroups_celltype_peaks.csv.gz"))
 peaks_dt<-fread(fp(out,"perDonorGroups_celltype_peaks.csv.gz"))
 
-#Sanity check: celltype spe peak
+#Sanity check of the peak calling####
+#celltype spe peak
 peaksct_dt<-fread(fp(out,"brain_12best_samples_qc_celltype_peaks.csv.gz"))
 table(peaksct_dt$cell_type)
-peaks_dt<-rbind(peaks_dt[,call:='PerSampleGroups'],peaksct_dt[,call:='12BestSamples'])
-peaks_dt[,cell_type:=str_replace_all(cell_type,' ','_')]
-peaks_dt[,cell_type:=str_replace_all(cell_type,'/','_')]
+peaks_dta<-rbind(peaks_dt[,call:='PerSampleGroups'],peaksct_dt[,call:='12BestSamples'])
+peaks_dta[,cell_type:=str_replace_all(cell_type,' ','_')]
+peaks_dta[,cell_type:=str_replace_all(cell_type,'/','_')]
 
-ggplot(peaks_dt)+geom_bar(aes(x=cell_type,fill=call),position = 'dodge')+
+ggplot(peaks_dta)+geom_bar(aes(x=cell_type,fill=call),position = 'dodge')+
   scale_x_discrete(guide = guide_axis(angle = 60))+theme_bw()
-peaks_dt[,celltype_spe:=.N==1,by=.(peak_id,call)]
-ggplot(peaks_dt[(celltype_spe)])+geom_bar(aes(x=cell_type,fill=call),position = 'dodge')+
+peaks_dta[,celltype_spe:=.N==1,by=.(peak_id,call)]
+peaks_dta[,n_celltype:=.N,by=.(peak_id,call)]
+
+ggplot(peaks_dta[(celltype_spe)])+geom_bar(aes(x=cell_type,fill=call),position = 'dodge')+
+  scale_x_discrete(guide = guide_axis(angle = 60))+theme_bw()
+
+ggplot(peaks_dta[call=='PerSampleGroups'])+geom_bar(aes(x=cell_type,
+                                                        fill=as.factor(n_celltype)),
+                                                    position = 'dodge')+
   scale_x_discrete(guide = guide_axis(angle = 60))+theme_bw()
 
 #in each celltype, n of sample group spe peaks
@@ -887,12 +895,18 @@ ggplot(peaks_dt[(group_spe)])+geom_bar(aes(x=cell_type,fill=group),position = 'd
 
 
 fwrite(peaks_dt,fp(out,"perDonorGroups_celltype_peaks_groupsinfos.csv.gz"))
+peaks_dt<-fread(fp(out,"perDonorGroups_celltype_peaks_groupsinfos.csv.gz"))
 
+
+#validate peaks/ compare to Kellis peaks
+#see 04M
 
 ## b) Create new feature matrix based on these peaks
 CreateJobForRfile('scripts/04Ji-CountPerCelltype.R',nThreads = 28,maxHours = 48)
 RunQsub('scripts/04Ji-CountPerCelltype.R',
         job_name = 'DonorGroupPeakCount',wait_for ='PeakDonorGroup' )
+#umap
+#TODO
 
 #c) QC Stats
 #=> %frag_in_peak before / after
@@ -1036,8 +1050,6 @@ ggplot(mtscf,aes(x=APOE4_carrier,y=transposition.event.outside.peak,col=apoe4))+
 mtd<-fread('outputs/04-ROSMAP_MIT_ATAC/all_final_ATACseq_nuclei_metadata.csv.gz')
 
 ggplot(mtd)+geom_bar(aes(x=libraryID))+facet_wrap('cognitive_status',scales = 'free_x')+theme_bw()
-
-
 
 #10) pseudobulk peak count creation#####
 #for 1

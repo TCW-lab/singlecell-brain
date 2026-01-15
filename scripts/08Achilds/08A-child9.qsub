@@ -1,0 +1,47 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ./logs/08A-child9.log
+#$-pe omp 16
+
+
+#Modules to load:
+
+module load R/4.2.1
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/191122-B6-R4388056-alone/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200225-B10-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200306-B16-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200313-B22-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200701-B28-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200714-B34-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200729-B40-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200810-B46-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200910-B52-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+Rscript scripts/08A-transfer_sea_labels.R ../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/201007-B58-B/af_quant  >> ./logs/08A-transfer_sea_labels_af_quant.log
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

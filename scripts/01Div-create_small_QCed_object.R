@@ -34,3 +34,43 @@ for(region in c('DLPFC','MTG')){
   }
   
 }
+
+#random 12 samples
+#MTG
+
+mts<-fread('outputs/01-SEAAD_data/MTG/all_final_RNAseq_nuclei_sample_level_metadata.csv.gz')
+ndonors=12
+random_donors<-sample(mts[!(outlier)]$Donor.ID,ndonors)
+pct_keep=0.2 #pct cells per donor to keep
+cell_group='Subclass'
+min_cells<-50 #min cells per donor and group celltype
+min_by_group=min_cells*ndonors #min cell per cell type
+max_by_group=min_cells*ndonors*2 #max cell per cell type
+
+mtd<-fread('outputs/01-SEAAD_data/MTG/all_final_RNAseq_nuclei_metadata.csv.gz')
+mtd$exp_component_name
+table(mtd$Subclass)
+mtdf<-mtd[Donor.ID%in%random_donors]
+mtdf[,to_keep:=ifelse(.N<min_by_group,TRUE,exp_component_name%in%head(sample(exp_component_name,ifelse(.N*pct_keep>min_by_group,round(.N*pct_keep),min_by_group),replace=F),max_by_group)),
+     by=c(cell_group,'Donor.ID')]
+table(mtdf[(to_keep)]$Subclass)
+
+message(nrow(mtdf[(to_keep)]),' n cells will be kept')
+
+rds_files<-list.files('outputs/01-SEAAD_data/MTG/',pattern = '.rds$',full.names = TRUE)
+rds_files<-rds_files[basename(rds_files)!='all_celltype_qc_small.rds']
+
+brain_downsampled<-Reduce(function(x,y)merge(x,y),lapply(rds_files,function(file){
+  obj <- readRDS(file)
+  obj<-obj[,!obj$outlier]
+
+  mtdff<-mtdf[colnames(obj),on='exp_component_name']
+
+  objf<-obj[,mtdff[(to_keep)]$exp_component_name]
+
+
+
+  return(objf)
+
+}))
+saveRDS(brain_downsampled,'outputs/01-SEAAD_data/MTG/QC_small/SEAAD_MTG_12donors_30k.rds')

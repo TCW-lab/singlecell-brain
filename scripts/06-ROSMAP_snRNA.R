@@ -153,7 +153,7 @@ fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/true_proporti
 
 
 #by subtypes
-#get suntype pseudobulk
+#get subtype pseudobulk
 CreateJobForRfile('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',nThreads = 16)
 RunQsub('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',job_name = 'highressnMIT')
 
@@ -428,6 +428,64 @@ brain_downsampled<-readRDS(file = file.path(out,
                          'ROSMAP_MIT_DLPFC_downsampled_representative_maincelltypes.rds'))
 table(brain_downsampled$main_cell_type)
 
+
+
+#downsampling 12 donors only
+mts<-fread('outputs/06-ROSMAP_MIT_snRNA/integrated_clinical_metadata.csv')
+mtd<-fread('outputs/06-ROSMAP_MIT_snRNA/Cell_Metadata_ByCell.csv.gz')
+
+ndonors=12
+sample_col='individualID'
+pct_keep=0.2
+cell_group='predicted.id'
+cell_id='cellID'
+
+min_by_group=600/ndonors
+max_by_group=3000/ndonors
+
+table(mtd[[cell_group]])
+mtd<-mtd[predicted.id!='Exc']
+#add outliers
+outliers<-fread('../../../acandib/APOE_Ab/Pseudobulk_QC/Outlier_Matrix.csv')
+outliers<-outliers[,.(cellID=V1,outlier=rowSums(.SD)>0),.SDcols = !'V1']
+mtd<-merge(mtd,outliers)
+mtd<-mtd[!(outlier)]
+donors_props<-mtd[,.(prop=.N/nrow(mtdf),
+                     n.cell=.N),by=sample_col]
+mts<-mts[unique(mtd[[sample_col]]),on=sample_col]
+random_donors<-sample(mts[[sample_col]],ndonors,
+                      prob = donors_props[mts[[sample_col]],on='individualID']$prop)
+
+
+mtdf<-mtd[mtd[[sample_col]]%in%random_donors]
+mtdf[,to_keep:=ifelse(.N<min_by_group,TRUE,.SD[[cell_id]]%in%head(sample(.SD[[cell_id]],ifelse(.N*pct_keep>min_by_group,round(.N*pct_keep),min_by_group),replace=F),max_by_group)),
+     by=c(cell_group,sample_col)]
+table(mtdf[(to_keep)][[cell_group]])
+nrow(mtdf[(to_keep)])
+
+rds_files<-list.files('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/',pattern = '.rds',full.names = T)
+
+brain_downsampled<-Reduce(function(x,y)merge(x,y),lapply(rds_files,function(file){
+  message('reading ',file)
+  # objf<-CreateSeuratObject(dataf,meta.data = data.frame(mtdf[(to_keep)],row.names = 'cell_id'))
+  obj<-readRDS(file)
+  obj<-UpdateSeuratObject(obj)
+  mtc<-data.table(obj@meta.data,keep.rownames = cell_id)
+  mtc<-merge(mtc,
+             mtdf,
+             by=intersect(colnames(mtc),colnames(mtdf)))
+  
+  obj<-AddMetaData(object = obj,data.frame(mtc,row.names = cell_id))
+  
+  objf<-obj[,mtc[(to_keep)][[cell_id]]]
+  
+  return(objf)
+  
+}))
+
+saveRDS(brain_downsampled,
+        file = file.path(out,
+                         'ROSMAP_MIT_DLPFC_downsampled_qc_12donors.rds'))
 
 
 #ANNEXE####
