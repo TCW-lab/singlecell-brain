@@ -251,13 +251,14 @@ out1<-fp(out,'seurat_objects')
 dir.create(out1)
 
 
+syn_mtd<-fread(fp(out,'synapse_metadata.csv.gz'))
 syn_mtd[libraryID=='D19-8354']
 mtl<-unique(syn_mtd[,.(libraryID,individualID,radcol)])
 mtl[,quant:=dirname(radcol)]
 mtl[!file.exists(quant)]#
 
 quants<-mtl[file.exists(quant)]$quant
-length(quants)#373
+length(quants)#416
 
 #for 1
 
@@ -327,6 +328,8 @@ VlnPlot(objf,group.by='predicted.id',features = 'prediction.score.max')
 #ok
 
 #for all
+quants<-mtl[dir.exists(quant)]$quant
+
 #run 08A
 CreateJobForRfile('scripts/06Dii-transfer_sea_labels.R',
                   args = list(quants),parallelize = T,nThreads = 16,
@@ -336,6 +339,26 @@ RunQsub(wait_for = 'quant_98')
 obj<-readRDS('../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/seurat_objects/D19-10914_10.rds')
 obj[[]]|>unique()
 
+#get SCTransform version
+CreateJobForRfile('../singlecell-brain/scripts/06Diiib-SCTnorm.R',
+                  args = list(quants),parallelize = T,nThreads = 16,
+                  maxChildJobs = 12)
+RunQsub()
+
+#get the full BPCells objects
+
+CreateJobForRfile('../singlecell-brain/scripts/06Diiic-AllCellsSCT.R',
+                  nThreads = 28)
+RunQsub()
+
+
+#SCT based count and pseudobulk per cell type 
+CreateJobForRfile('../singlecell-brain/scripts/06Diiid-pseudobycelltype_SCT.R',nThreads = 16)
+RunQsub()
+
+
+
+
 #get full annotated metadata
 WaitQsub('scripts/06Dii-transfer_sea_labels_af_quant.qsub',jobid ='9556100' )
 CreateJobForRfile('scripts/06Diii-bindmeta.R',
@@ -343,26 +366,21 @@ CreateJobForRfile('scripts/06Diii-bindmeta.R',
 RunQsub(wait_for = 'transfer_sea_la')
 
 mtd<-fread(fp(out,'cell_metadata_reqc.csv.gz'))
-
-#recap early sst depletion in AD ?
-setnames(mtd,'predicted.id','cell_type')
-mtd[,n.cells:=.N,by=c('individualID')]
-mtd[,n.cells.ct:=.N,by=c('individualID','cell_type')]
-mtd[,pct.ct:=.N/n.cells,by=c('individualID','cell_type')]
-clin<-fread('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/Metadata/ROSMAP_clinical.csv')
-mtd<-merge(mtd,clin)
-
-ggplot(mtd[cogdx%in%c(1,4)])+
-  geom_boxplot(aes(x=cell_type,y=pct.ct,fill=cogdx>1))+
-  scale_x_discrete(guide = guide_axis(angle = 60))+theme_bw()
-
 unique(mtd$individualID)
+unique(mtd$predicted.id)
+mtd[,n.cells.ct:=.N,by=.(individualID,predicted.id)]
+# create seurat object per cell type
 
-mtd[,Class:=ifelse(str_detect(cell_type,'Exc|Inh'),'Neuronal','Glial'),by=c('individualID','cell_type')]
-mtd[,n.cells:=.N,by=c('individualID','Class')]
+celltypes<-mtd[n.cells.ct>=20]$predicted.id|>unique()
+celltypes<-celltypes[!(make.names(celltypes)%in%tools::file_path_sans_ext(list.files(out)))]
 
-mtd[,n.cells.ct:=.N,by=c('individualID','cell_type')]
-mtd[,pct.ct:=.N/n.cells,by=c('individualID','cell_type')]
-ggplot(mtd[cogdx%in%c(1,4)])+
-  geom_boxplot(aes(x=cell_type,y=pct.ct,fill=cogdx>1))+
-  scale_x_discrete(guide = guide_axis(angle = 60))+theme_bw()
+CreateJobForRfile('../singlecell-brain/scripts/06Div-percelltype_object.R',args = list(celltypes),nThreads = 16)
+RunQsub(job_name = 'ctMIT',wait_for = 'bindmeta.qsub')
+
+
+# pseudobulk per cell type 
+CreateJobForRfile('../singlecell-brain/scripts/06Dv-pseudobycelltype.R',nThreads = 16)
+RunQsub(job_name = 'pseudoMIT',wait_for = 'ctMIT')
+
+
+

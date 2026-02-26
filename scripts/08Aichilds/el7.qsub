@@ -1,0 +1,59 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ../singlecell-brain/logs/08Aichilds/el7.log
+#$-pe omp 16
+
+
+
+
+#Modules to load:
+
+module load R/4.4.0
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+echo "----- Processing of el7 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/191122-B6-R1969233-alone/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..7.log
+echo "----- Processing of el19 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/191219-B9-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..19.log
+echo "----- Processing of el31 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200305-B15-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..31.log
+echo "----- Processing of el43 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200312-B21-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..43.log
+echo "----- Processing of el55 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200317-B27-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..55.log
+echo "----- Processing of el67 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200713-B33-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..67.log
+echo "----- Processing of el79 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200728-B39-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..79.log
+echo "----- Processing of el91 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200810-B46-A/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..91.log
+echo "----- Processing of el103 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/200910-B52-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..103.log
+echo "----- Processing of el115 -----"
+Rscript ../singlecell-brain/scripts/08Ai-SCTnorm.R '../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA//simpleaf_quant/201007-B58-B/af_quant'  >> ../singlecell-brain/logs/08Ai-SCTnorm_af_quant..115.log
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

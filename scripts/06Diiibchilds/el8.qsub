@@ -1,0 +1,109 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ../singlecell-brain/logs/06Diiibchilds/el8.log
+#$-pe omp 16
+
+
+
+
+#Modules to load:
+
+module load R/4.4.0
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+echo "----- Processing of el8 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D17-8760/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..8.log
+echo "----- Processing of el20 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D17-8776/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..20.log
+echo "----- Processing of el32 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D17-8790/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..32.log
+echo "----- Processing of el44 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-10914_16/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..44.log
+echo "----- Processing of el56 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2445/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..56.log
+echo "----- Processing of el68 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2457/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..68.log
+echo "----- Processing of el80 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2469/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..80.log
+echo "----- Processing of el92 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-2481/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..92.log
+echo "----- Processing of el104 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4107/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..104.log
+echo "----- Processing of el116 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4119/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..116.log
+echo "----- Processing of el128 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4131/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..128.log
+echo "----- Processing of el140 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4143/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..140.log
+echo "----- Processing of el152 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4155/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..152.log
+echo "----- Processing of el164 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4769/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..164.log
+echo "----- Processing of el176 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4781/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..176.log
+echo "----- Processing of el188 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-4793/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..188.log
+echo "----- Processing of el200 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5031/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..200.log
+echo "----- Processing of el212 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5043/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..212.log
+echo "----- Processing of el224 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5055/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..224.log
+echo "----- Processing of el236 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5936/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..236.log
+echo "----- Processing of el248 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5948/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..248.log
+echo "----- Processing of el260 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5961/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..260.log
+echo "----- Processing of el272 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5973/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..272.log
+echo "----- Processing of el284 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5985/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..284.log
+echo "----- Processing of el296 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-5997/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..296.log
+echo "----- Processing of el308 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6009/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..308.log
+echo "----- Processing of el320 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-6022/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..320.log
+echo "----- Processing of el332 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7290/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..332.log
+echo "----- Processing of el344 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7310/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..344.log
+echo "----- Processing of el356 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7322/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..356.log
+echo "----- Processing of el368 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7334/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..368.log
+echo "----- Processing of el380 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-7496/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..380.log
+echo "----- Processing of el392 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8329/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..392.log
+echo "----- Processing of el404 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8342/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..404.log
+echo "----- Processing of el416 -----"
+Rscript ../singlecell-brain/scripts/06Diiib-SCTnorm.R '../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/reprocessing/simpleaf_quant/D19-8354/af_quant'  >> ../singlecell-brain/logs/06Diiib-SCTnorm_af_quant..416.log
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

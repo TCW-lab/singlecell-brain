@@ -5,12 +5,6 @@
 #$-j y
 #$-l h_rt=24:00:00
 #$-o  ./logs/08A-transfer_sea_labels.log
-#$-pe omp 16
-
-
-#Modules to load:
-
-module load R/4.2.1
 
 
 #keep track of some information just in case anything goes wrong
@@ -28,9 +22,22 @@ if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
 fi
 echo "=========================================================="
 
+job_id1=$(qsub -N jel1 ./scripts/08Achilds/el1.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id2=$(qsub -N jel2 ./scripts/08Achilds/el2.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
 
 
+while qstat | grep -w "$job_id1" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job1 have completed."
 
+
+while qstat | grep -w "$job_id2" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job2 have completed."
 
 echo "=========================================================="
 echo "Finished Analysis for job $JOB_ID on : $(date)"

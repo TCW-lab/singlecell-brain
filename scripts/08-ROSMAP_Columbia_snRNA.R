@@ -54,17 +54,8 @@ fastqs<-sapply(syn_mtd[library_id==s]$syn_id, function(syn){
 })
 
 syn_mtd[library_id==s,file.exists(filepath)]
+syn_mtd[library_id==s&read_type=='R2',system(paste('zcat',filepath[1],'>','head -n 100'))]
 
-s=unique(syn_mtd[individualID!='']$library_id)[1]
-fastqs<-sapply(syn_mtd[library_id==s]$syn_id, function(syn){
-  syn_dn<-paste('synapse get -r',syn,
-                '--downloadLocation',inp)
-  system(syn_dn)
-  return(syn_mtd[syn_id==syn]$filepath)
-  
-})
-
-syn_mtd[library_id==s,file.exists(filepath)]
 
 quant<-paste('simpleaf quant',
              '--reads1',paste(syn_mtd[library_id==s][read_type=='R1']$filepath,collapse = ','),
@@ -131,6 +122,8 @@ RunQsub('scripts/08A-quant_simpleaf_allsamples.qsub',wait_for = 'quant',job_name
 syn_mtd<-fread(fp(out,'synapse_metadata.csv.gz'))
 syn_mtd[,quant:=dirname(radcol)]
 syn_mtd[file.exists(quant)]
+syn_mtd[!file.exists(quant)]
+
 syn_mtd[,platform:=str_extract(filename,'NYGC|Broad')]
 
 syn_mtd[!file.exists(quant)][,.(library_id,platform)]|>table()
@@ -149,7 +142,7 @@ quants_cmds<-lapply(unique(syn_mtd[!file.exists(quant)]$library_id), function(l)
   quant<-paste('simpleaf quant',
                '--reads1',paste(syn_mtd[library_id==l][read_type=='R1']$filepath,collapse = ','),
                '--reads2',paste(syn_mtd[library_id==l][read_type=='R2']$filepath,collapse = ','),
-               '--threads',16,
+               '--threads',27,
                '--index',fp(simplindex_dir,'index'),
                '--chemistry','10xv3',
                '--resolution','cr-like',
@@ -169,8 +162,8 @@ syn_mtd[library_id=='201207-B63-B']
 
 names(quants_cmds)<-unique(syn_mtd[!file.exists(quant)]$library_id)
 length(quants_cmds)
-CreateJobFile(quants_cmds,file = 'scripts/08A-quant_simpleaf_failedsamples.qsub',nThreads = 16,
-              micromamba_env = 'simpleaf',parallelize = T,maxChildJobs = 30)
+CreateJobFile(quants_cmds,file = 'scripts/08A-quant_simpleaf_failedsamples.qsub',nThreads = 27,
+              micromamba_env = 'simpleaf',parallelize = T,maxChildJobs = 12)
 RunQsub('scripts/08A-quant_simpleaf_failedsamples.qsub',wait_for = 'quant',job_name = 'quant_all')
 
 
@@ -187,7 +180,7 @@ mtl[!file.exists(quant)]#the 8 that are sequenced in
 
 list.dirs('../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA/simpleaf_quant/',recursive = F)
 
-quants<-mtl$quant
+quants<-mtl[file.exists(quant)]$quant
 
 #for 1
 
@@ -284,15 +277,19 @@ objf<-RunUMAP(objf,dims = 1:30)
 DimPlot(objf,group.by = c('predicted.id','cell.type'))
 
 #for all
+mtl[,seurat_obj:=paste0('../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA/seurat_objects/',library_id,'.rds')]
+quants<-mtl[dir.exists(quant)&!file.exists(seurat_obj)]$quant
 #run 08A
 CreateJobForRfile('scripts/08A-transfer_sea_labels.R',
                   args = list(quants),parallelize = T,nThreads = 16,
                   maxChildJobs = 12)
-RunQsub()
+RunQsub(wait_for = 'quant_all')
 
 obj<-readRDS('../singlecell-brain/outputs/08-ROSMAP_Columbia_snRNA/seurat_objects/191121-B6.rds')
 obj[[]]|>unique()
 table(obj$individualID)
+
+
 #get full annotated metadata
 CreateJobForRfile('scripts/08C-bindmeta.R',nThreads = 28)
 RunQsub(wait_for = 'transfer_sea_la')
@@ -300,8 +297,6 @@ RunQsub(wait_for = 'transfer_sea_la')
 
 mtd<-fread(fp(out,'cell_metadata_reqc.csv.gz'))
 mtd<-mtd[prediction.score.max>0.6]
-
-
 
 # create seurat object per cell type
 #run 08B
@@ -340,7 +335,30 @@ fwrite(res$mtd,fp(out1,'Ast_meta.csv'))
 
 #for all
 CreateJobForRfile('../singlecell-brain/scripts/08D-pseudobycelltype.R',nThreads = 16)
+RunQsub(wait_for = 'ctColum',job_name = 'pseudobulk')
+
+
+
+
+#SCTRansform norm
+CreateJobForRfile('../singlecell-brain/scripts/08Ai-SCTnorm.R',
+                  args = list(quants),parallelize = T,nThreads = 16,
+                  maxChildJobs = 12)
 RunQsub()
+#get the full BPCells objects
+CreateJobForRfile('../singlecell-brain/scripts/08Aii-AllCellsSCT.R',
+                  nThreads = 28)
+RunQsub()
+
+#SCT based count and pseudobulk per cell type 
+CreateJobForRfile('../singlecell-brain/scripts/08Db-pseudobycelltype_SCT.R',nThreads = 16)
+RunQsub()
+
+all<-readRDS('outputs/08-ROSMAP_Columbia_snRNA/all_cells_SCT.rds')
+all
+table(all$predicted.id)
+oli<-subset(all,predicted.id=='Oli')
+oli
 
 #recap early sst depletion in AD ?
 setnames(mtd,'predicted.id','cell_type')

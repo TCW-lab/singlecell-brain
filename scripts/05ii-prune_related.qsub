@@ -1,0 +1,48 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ./logs/05ii-prune_related.log
+#$-pe omp 16
+
+
+
+
+#Micromamba environment activation:
+
+micromamba activate pisces-rabbit
+
+# singularity specifics configuration: 
+export SINGULARITY_BIND="$TMP,/restricted/projectnb/tcwlab-adsp/,/projectnb/tcwlab-adsp/,/projectnb/tcwlab/"
+touch .Rprofile
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+echo "----- Processing of prune_related -----"
+sos run ../xqtl-pipeline/pipeline/GWAS_QC.ipynb qc_no_prune --cwd outputs/05-ROSMAP_MIT_WGS//cache --genoFile outputs/05-ROSMAP_MIT_WGS//kinship/ROSMAP_NIA_WGS.leftnorm.bcftools_qc.plink_qc_match_snRNA.ROSMAP-snRNA.related.bed --maf-filter 0 --geno-filter 0 --mind-filter 0.1 --hwe-filter 0 --keep-variants  --mem 16G -s force --container oras://ghcr.io/cumc/bioinfo_apptainer:latest
+
+# Singularity specifics clean up: 
+rm .Rprofile
+
+
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

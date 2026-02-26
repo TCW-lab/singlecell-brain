@@ -1,0 +1,245 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ../singlecell-brain/logs/06Div-percelltype_object.log
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+job_id1=$(qsub -N jel1_3.IT. ../singlecell-brain/scripts/06Divchilds/el1_3.IT..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id2=$(qsub -N jel2_.Exc_L5.IT ../singlecell-brain/scripts/06Divchilds/el2_.Exc_L5.IT.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id3=$(qsub -N jel3_.Oli. ../singlecell-brain/scripts/06Divchilds/el3_.Oli..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id4=$(qsub -N jel4_.Mic. ../singlecell-brain/scripts/06Divchilds/el4_.Mic..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id5=$(qsub -N jel5_.Inh_Pvalb ../singlecell-brain/scripts/06Divchilds/el5_.Inh_Pvalb.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id6=$(qsub -N jel6_.Exc_L4.IT ../singlecell-brain/scripts/06Divchilds/el6_.Exc_L4.IT.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id7=$(qsub -N jel7_.Inh_Vip. ../singlecell-brain/scripts/06Divchilds/el7_.Inh_Vip..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id8=$(qsub -N jel8_.Inh_Sst. ../singlecell-brain/scripts/06Divchilds/el8_.Inh_Sst..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id9=$(qsub -N jel9_.Ast. ../singlecell-brain/scripts/06Divchilds/el9_.Ast..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id10=$(qsub -N jel10_.OPC. ../singlecell-brain/scripts/06Divchilds/el10_.OPC..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id11=$(qsub -N jel11_.Exc_L6.IT ../singlecell-brain/scripts/06Divchilds/el11_.Exc_L6.IT.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id12=$(qsub -N jel12_.Exc_L6b. ../singlecell-brain/scripts/06Divchilds/el12_.Exc_L6b..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id13=$(qsub -N jel13_.Exc_L6.IT ../singlecell-brain/scripts/06Divchilds/el13_.Exc_L6.IT.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id14=$(qsub -N jel14_.Exc_L6.CT ../singlecell-brain/scripts/06Divchilds/el14_.Exc_L6.CT.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id15=$(qsub -N jel15_.Inh_Lamp5 ../singlecell-brain/scripts/06Divchilds/el15_.Inh_Lamp5.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id16=$(qsub -N jel16_.Inh_Lamp5 ../singlecell-brain/scripts/06Divchilds/el16_.Inh_Lamp5.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id17=$(qsub -N jel17_.Inh_Sncg. ../singlecell-brain/scripts/06Divchilds/el17_.Inh_Sncg..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id18=$(qsub -N jel18_6.NP. ../singlecell-brain/scripts/06Divchilds/el18_6.NP..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id19=$(qsub -N jel19_.Inh_Chand ../singlecell-brain/scripts/06Divchilds/el19_.Inh_Chand.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id20=$(qsub -N jel20_.Inh_Pax6. ../singlecell-brain/scripts/06Divchilds/el20_.Inh_Pax6..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id21=$(qsub -N jel21_.End. ../singlecell-brain/scripts/06Divchilds/el21_.End..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id22=$(qsub -N jel22_.Exc_L5.ET ../singlecell-brain/scripts/06Divchilds/el22_.Exc_L5.ET.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id23=$(qsub -N jel23_.Fib. ../singlecell-brain/scripts/06Divchilds/el23_.Fib..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id24=$(qsub -N jel24_.Per. ../singlecell-brain/scripts/06Divchilds/el24_.Per..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id25=$(qsub -N jel25_.CAMs. ../singlecell-brain/scripts/06Divchilds/el25_.CAMs..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id26=$(qsub -N jel26_.SMC. ../singlecell-brain/scripts/06Divchilds/el26_.SMC..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id27=$(qsub -N jel27_.T.cells. ../singlecell-brain/scripts/06Divchilds/el27_.T.cells..qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+
+
+while qstat | grep -w "$job_id1" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job1 have completed."
+
+
+while qstat | grep -w "$job_id2" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job2 have completed."
+
+
+while qstat | grep -w "$job_id3" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job3 have completed."
+
+
+while qstat | grep -w "$job_id4" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job4 have completed."
+
+
+while qstat | grep -w "$job_id5" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job5 have completed."
+
+
+while qstat | grep -w "$job_id6" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job6 have completed."
+
+
+while qstat | grep -w "$job_id7" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job7 have completed."
+
+
+while qstat | grep -w "$job_id8" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job8 have completed."
+
+
+while qstat | grep -w "$job_id9" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job9 have completed."
+
+
+while qstat | grep -w "$job_id10" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job10 have completed."
+
+
+while qstat | grep -w "$job_id11" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job11 have completed."
+
+
+while qstat | grep -w "$job_id12" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job12 have completed."
+
+
+while qstat | grep -w "$job_id13" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job13 have completed."
+
+
+while qstat | grep -w "$job_id14" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job14 have completed."
+
+
+while qstat | grep -w "$job_id15" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job15 have completed."
+
+
+while qstat | grep -w "$job_id16" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job16 have completed."
+
+
+while qstat | grep -w "$job_id17" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job17 have completed."
+
+
+while qstat | grep -w "$job_id18" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job18 have completed."
+
+
+while qstat | grep -w "$job_id19" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job19 have completed."
+
+
+while qstat | grep -w "$job_id20" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job20 have completed."
+
+
+while qstat | grep -w "$job_id21" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job21 have completed."
+
+
+while qstat | grep -w "$job_id22" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job22 have completed."
+
+
+while qstat | grep -w "$job_id23" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job23 have completed."
+
+
+while qstat | grep -w "$job_id24" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job24 have completed."
+
+
+while qstat | grep -w "$job_id25" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job25 have completed."
+
+
+while qstat | grep -w "$job_id26" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job26 have completed."
+
+
+while qstat | grep -w "$job_id27" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job27 have completed."
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+

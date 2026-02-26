@@ -8,6 +8,8 @@
 #$-pe omp 16
 
 
+
+
 #Micromamba environment activation:
 
 micromamba activate pisces-rabbit
@@ -32,7 +34,7 @@ if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
 fi
 echo "=========================================================="
 
-sos run /projectnb/tcwlab-adsp/member/adpelle1/projects/fungen-xqtl/xqtl-pipeline/pipeline//PCA.ipynb flashpca --cwd outputs/05-ROSMAP_MIT_WGS/ --genoFile outputs/05-ROSMAP_MIT_WGS//cache/ROSMAP_NIA_WGS.leftnorm.bcftools_qc.plink_qc_match_snRNA.ROSMAP-snRNA.plink_qc.prune.bed --mem 80G --container oras://ghcr.io/cumc/flashpcar_apptainer:latest
+sos run /projectnb/tcwlab-adsp/member/adpelle1/projects/fungen-xqtl/xqtl-pipeline/pipeline//PCA.ipynb flashpca --cwd outputs/05-ROSMAP_MIT_WGS/ --genoFile outputs/05-ROSMAP_MIT_WGS//cache/ROSMAP_NIA_WGS.leftnorm.bcftools_qc.plink_qc.ROSMAP-WGS.unrelated.ROSMAP-WGS.plink_qc.prune.bed --mem 80G --container oras://ghcr.io/cumc/flashpcar_apptainer:latest
 
 # Singularity specifics clean up: 
 rm .Rprofile

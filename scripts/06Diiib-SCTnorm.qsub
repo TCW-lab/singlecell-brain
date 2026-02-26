@@ -1,0 +1,125 @@
+#!/bin/bash -l
+#Parameters of the Jobs :
+
+#$-P  tcwlab-adsp
+#$-j y
+#$-l h_rt=24:00:00
+#$-o  ../singlecell-brain/logs/06Diiib-SCTnorm.log
+
+
+#keep track of some information just in case anything goes wrong
+echo "=========================================================="
+echo "Starting on : $(date)"
+echo "Running on node : $(hostname)"
+echo "Current directory : $(pwd)"
+echo "Current job ID : $JOB_ID"
+echo "Current job name : $JOB_NAME"
+if [[ -n "${SGE_TASK_ID}" && $SGE_TASK_ID != "undefined" ]]; then
+    echo "Task index number : $SGE_TASK_ID"
+fi
+if [[ -n "${SGE_TASK_LAST}" && $SGE_TASK_LAST != "undefined" ]]; then
+    echo "Total task number : $SGE_TASK_LAST"
+fi
+echo "=========================================================="
+
+job_id1=$(qsub -N jel1 ../singlecell-brain/scripts/06Diiibchilds/el1.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id2=$(qsub -N jel2 ../singlecell-brain/scripts/06Diiibchilds/el2.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id3=$(qsub -N jel3 ../singlecell-brain/scripts/06Diiibchilds/el3.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id4=$(qsub -N jel4 ../singlecell-brain/scripts/06Diiibchilds/el4.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id5=$(qsub -N jel5 ../singlecell-brain/scripts/06Diiibchilds/el5.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id6=$(qsub -N jel6 ../singlecell-brain/scripts/06Diiibchilds/el6.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id7=$(qsub -N jel7 ../singlecell-brain/scripts/06Diiibchilds/el7.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id8=$(qsub -N jel8 ../singlecell-brain/scripts/06Diiibchilds/el8.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id9=$(qsub -N jel9 ../singlecell-brain/scripts/06Diiibchilds/el9.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id10=$(qsub -N jel10 ../singlecell-brain/scripts/06Diiibchilds/el10.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id11=$(qsub -N jel11 ../singlecell-brain/scripts/06Diiibchilds/el11.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+job_id12=$(qsub -N jel12 ../singlecell-brain/scripts/06Diiibchilds/el12.qsub tcwlab-adsp  | grep -Ewo [0-9]+)
+
+
+while qstat | grep -w "$job_id1" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job1 have completed."
+
+
+while qstat | grep -w "$job_id2" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job2 have completed."
+
+
+while qstat | grep -w "$job_id3" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job3 have completed."
+
+
+while qstat | grep -w "$job_id4" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job4 have completed."
+
+
+while qstat | grep -w "$job_id5" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job5 have completed."
+
+
+while qstat | grep -w "$job_id6" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job6 have completed."
+
+
+while qstat | grep -w "$job_id7" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job7 have completed."
+
+
+while qstat | grep -w "$job_id8" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job8 have completed."
+
+
+while qstat | grep -w "$job_id9" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job9 have completed."
+
+
+while qstat | grep -w "$job_id10" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job10 have completed."
+
+
+while qstat | grep -w "$job_id11" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job11 have completed."
+
+
+while qstat | grep -w "$job_id12" > /dev/null; do
+echo "waiting jobs to complete.."
+sleep 30
+done
+echo "Job12 have completed."
+
+echo "=========================================================="
+echo "Finished Analysis for job $JOB_ID on : $(date)"
+echo "=========================================================="
+
