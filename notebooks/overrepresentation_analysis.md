@@ -3,7 +3,7 @@
 Here we will describe how to perform over-representation analysis (ORA). ORA test the stastical significance of an overlap between a list of genes (your gene list of interest, eg the DEGs) and reference gene-sets (e.g. of known biological pathways) using fisher's exact test/ hypergeometric test. In addition to GSEA/fgsea, ORA is the most common test use when performing pathway/functional enrichment analysis. The difference with GSEA are mainly the input data :  ORA use a list of genes of interest (e.g DEGs at certain threshold, genes of a certain module) while GSEA used a ranked list of all the genes tested in an experiment.
 Depending of your biological question and data to analyze, one of the others can be more relevant to use, or both can be used also as a validation.
 
-For this example we will used our downladed [MSIGDB pathways/ontologies](https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp) as reference gene-sets to test functional enrichment in a module of co-expressed genes identified through WGCNA analysis.
+For this example we will used our downladed [MSIGDB pathways/ontologies](https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp) as reference gene-sets to test functional enrichment in a module of co-expressed genes identified through WGCNA analysis. Of course this test can be used for any gene list you want to test enrichement (markers, DEGs...)
 
 ## Set up 
 We will use the prebuilt function `OR3()` to perform the Over-representation test. this function is available in [alexandre-utils/r_utils.R](https://github.com/TCW-lab/alexandre-utils/blob/main/r_utils.R#L399-L450).
@@ -85,32 +85,6 @@ res_modules_enr<-OR3(modules_list,
 table(res_modules_enr[padj<0.05]$query)
 
 
-```
-
-## Perform the over-representation test separating each category of gene sets
-12000 gene sets are tested together but are coming from different source (e.g. GO Biological process, KEGG..).  
-
-For multiple correction test purpose (i.e `padj`calculation)This is better to perform the OR3 test independantly for each of these sources. To do that we can split first the pathways data.frame per source (`subcat`) and then perform OR3
-
-
-```R
-splitted_pathways<-split(pathwaysf,by='subcat')
-res_modules_enr<-rbindlist(lapply(splitted_pathways,function(pathw_sub)OR3(modules_list,
-                                                                        terms_list = split(pathw_sub$gene,pathw_sub$pathway),
-                                                                        background =gene_background)))
-
-#number of pathways enriched per module
-table(res_modules_enr[padj<0.05]$query)
-                                  
-```
-We can add some pathways annotation to the results
-
-```R
-#add subcategory and pathway size info
-setnames(pathways_infos,old = 'pathway','term') #for column name compatibility allowing merging the data.frames
-
-res_modules_enr<-merge(res_modules_enr,unique(pathways_infos,by='term'),by='term')[order(query,term,pval)]
-head(res_modules_enr)
 ```
 
 That's all ! We can then save these results using e.g. `fwrite` and vizualize it using e.g. `ggplot2` 
