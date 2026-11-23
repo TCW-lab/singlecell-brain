@@ -16,8 +16,6 @@ source('../../../utils/r_utils.R')
 
 pathways<-fread('/projectnb/tcwlab/MSigDB/all_CPandGOs_gene_and_genesets.csv.gz')
 
-pathways_infos<-fread('/projectnb/tcwlab/MSigDB/all_CPandGOs_genesets_metadata.csv.gz')
-
 #test pathways <2k et >5
 pathwaysf<-pathways[pathway.size>5&pathway.size<2000]
 length(unique(pathwaysf$pathway))#12k
