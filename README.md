@@ -25,7 +25,7 @@ Astrocyte fgsea analysis : [fgsea_analysis.ipynb)](https://github.com/TCW-lab/si
 ## ROSMAP
 orginal (preprocess to be added, bug Alexandre if it is still not done) data can be found at `/projectnb/tcwlab/ShareSpace/ROSMAP`
 It contains:
-- snRNA-seq for DLPFC for ~400 samples from MIT/Kellis.
+- snRNA-seq for DLPFC for ~400 samples from MIT/Kellis. (see [06-ROSMAP_snRNA.R](https://github.com/TCW-lab/singlecell-brain/blob/main/scripts/06-ROSMAP_snRNA.R))
 - snRNA-seq for 4 brain regions for ~80 samples in `MultiRegion` from MIT/Kellis
 - snATAC-seq for ~80 samples in DLPFC)
 - snRNA-seq for DLPFC for ~400 samples from Columbia/De Jager (To be added).
