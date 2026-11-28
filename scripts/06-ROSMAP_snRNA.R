@@ -1,5 +1,5 @@
 source('../../utils/r_utils.R')
-out<-'outputs/06-ROSMAP_MIT_snRNA/'
+out<-'../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/'
 dir.create(out)
 library(Seurat)
 
@@ -37,7 +37,7 @@ fwrite(mtd,fp(out,'integrated_clinical_metadata.csv'))
 mtd<-fread(fp(out,'integrated_clinical_metadata.csv'))
 
 
-#downsampling
+#downsampling####
 files_paths=list.files('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/',pattern = '.rds',full.names = T)
 
 #mtd[,cell_id:=exp_component_name] #here be sure to save the name of your cells matching with the name in the matrix in the cell_id column
@@ -89,7 +89,9 @@ brain_downsampled<-readRDS(file = file.path(out,'ROSMAP_MIT_DLPFC_downsampled_re
 
 DimPlot(brain_downsampled,group.by = 'cell_type',label = T)
 
-#Pseudobulk by main cell type
+
+
+#Pseudobulk by main cell type####
 out1<-fp(out,'Pseudobulk_main_celltype')
 dir.create(out1)
 #for1
@@ -152,7 +154,7 @@ fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/true_proporti
 
 
 
-#by subtypes
+#by subtypes####
 #get subtype pseudobulk
 CreateJobForRfile('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',nThreads = 16)
 RunQsub('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',job_name = 'highressnMIT')
@@ -172,6 +174,7 @@ props[,pct.cells:=n.cells/n.cells.sample]
 ggplot(props)+geom_boxplot(aes(y=cell_type,x=pct.cells))+theme_bw()
 
 fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/true_proportions.csv.gz')
+
 
 # annotate with SEA-AD ref####
 dlpfc_ref<-readRDS('outputs/01-SEAAD_data/DLPFC/all_celltype_qc_small_50k.rds')
@@ -217,9 +220,14 @@ table(dlpfc$cell_type)
 table(dlpfc$cell_type,dlpfc$cogdx)
 
 dlpfc[[]]
+Idents(dlpfc)<-'cell_type'
 dlpfc[['percent.mt']]<-PercentageFeatureSet(dlpfc,pattern = '^MT-')
-FeaturePlot(dlpfc,features = 'nCount_RNA')
-FeaturePlot(dlpfc,features = 'percent.mt')
+FeaturePlot(dlpfc,features = 'nCount_RNA',label=TRUE)
+FeaturePlot(dlpfc,features = 'percent.mt',label=TRUE)
+DimPlot(dlpfc,group.by='cell_type',label=T)
+DimPlot(dlpfc,group.by='cell_type',label=T,cells.highlight = WhichCells(dlpfc,idents = 'Exc'))
+
+dlpfc<-subset(dlpfc,cell_type!='Exc')
 saveRDS(dlpfc,file = file.path(out,'ROSMAP_MIT_DLPFC_downsampled_representative.rds'))
 
 
@@ -265,50 +273,50 @@ table(inh$projid,inh$cell_type_high_resolution)
 CreateJobForRfile('scripts/06B-transfer_seaad_celltype.R',nThreads = 28)
 RunQsub()
 
-#create psuedobulk by this celltype
-CreateJobForRfile('scripts/06C-get_pseudobulk_seaadcelltype.R',nThreads = 28)
+#check splitted exc splitted by seaad cell type
+exc<-readRDS('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/Excitatory_neurons_set2.rds')
+table(exc$predicted.id,exc$cell_type_high_resolution)
+
+exc<-FindVariableFeatures(exc)
+exc<-ScaleData(exc)
+
+exc<-RunPCA(exc)
+exc<-RunUMAP(exc,dims=1:20)
+table(exc[,exc$predicted.id=='Exc_L6 IT']$projid)
+
+DimPlot(exc,group.by='predicted.id')
+
+mtex<-rbindlist(lapply(list.files('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/',pattern='Exc',full.names = TRUE),function(file)data.table(pred=readRDS(file)$predicted.id,file=basename(file))))
+table(mtex[,.(predicted.id,file)])
+
+
+#create object by these cell types
+CreateJobForRfile('../singlecell-brain/scripts/06Bi-split_by_seaad_celltype.R',nThreads = 16)
 RunQsub(wait_for = 'transfer_seaad_')
-#check
-obj<-readRDS('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/Ast_Pseudobulk.rds')
 
-obj[['RNA']]<-as(obj[['RNA']],Class = 'Assay')
 
-#for all
-dir='outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/'
-files<-list.files(dir,pattern = '.rds')
 
-for(file in fp(dir,files)){
-  obj<-readRDS(file)
-  
-  obj[['RNA']]<-as(obj[['RNA']],Class = 'Assay')
-  saveRDS(obj,file)
-}
+#create psuedobulk by this celltype
 
-dir='outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype//'
-files<-list.files(dir,pattern = '.rds')
-
-for(file in fp(dir,files)){
-  obj<-readRDS(file)
-  
-  obj[['RNA']]<-as(obj[['RNA']],Class = 'Assay')
-  saveRDS(obj,file)
-}
+CreateJobForRfile('../singlecell-brain/scripts/06C-get_pseudobulk_seaadcelltype.R',nThreads = 16)
+RunQsub(wait_for = 'transfer_seaad_')
 
 #true prop
-pseudo_files<-list.files('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/',pattern = '.rds',full.names = T)
+
+dir='../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/pseudobulk_seaadcelltype/'
+pseudo_files<-list.files(dir,pattern = 'meta.csv',full.names = TRUE)
 
 props<-rbindlist(lapply(pseudo_files, function(f){
-  obj=readRDS(f)
-  data.table(individualID=colnames(obj),
-             n.cells=obj$Cells,
-             cell_type=basename(f)|>str_remove('_Pseudobulk.rds'))
+  mtd<-fread(f)
+  mtd[,cell_type:=basename(f)|>str_remove('_meta.csv$')]
+ return(mtd)
   
 }),fill = T)
 props[,n.cells.sample:=sum(n.cells),by='individualID']
 props[,pct.cells:=n.cells/n.cells.sample]
 ggplot(props)+geom_boxplot(aes(y=cell_type,x=pct.cells))+theme_bw()
 
-fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/true_proportions.csv.gz')
+fwrite(props,'../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/pseudobulk_seaadcelltype/true_proportions.csv.gz')
 
 #downsampling based on Seaad celltypes####
 pct_keep=0.2

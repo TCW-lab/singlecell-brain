@@ -1,13 +1,14 @@
 
 library(Seurat)
 library(dplyr)
-library(DESeq2)
 library(stringr)
 library(data.table)
 source('../../utils/r_utils.R')
+source('../../utils/seurat_utils.R')
 
-out<-'../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/'
+out<-'../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/pseudobulk_seaadcelltype/'
 dir.create(out)
+
 #Load additional metadata
 cellDF=read.csv('/projectnb/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Cell_Metadata_ByCell.csv')
 rownames(cellDF)=cellDF$cellID
@@ -17,85 +18,94 @@ sampleDF[race!=1]#2
 
 cellRemoveBool=read.csv('/projectnb/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Outlier_Matrix.csv',row.names=1)
 dim(cellRemoveBool)
-colnames(cellRemoveBool)
 cellRemoveBool[,'sampleOutliers.celltype_proportion_PC1']|>sum()
-cellRemoveBool[,'sampleOutliers.age_death.x']|>sum()
+cellRemoveBool[,'Inhibitory_neurons_X.typeCells.percent.mt...5.']|>sum()
 
 #Get outliers
 finalRemove=apply(cellRemoveBool,1,any)
 
-for(file in list.files('/projectnb/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics',full.names = T,pattern = '.rds')){
+seurat_files=list.files('/projectnb/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics',full.names = T,pattern = '.rds')
+
+for(file in seurat_files){
   if(substr(basename(file),
             start=nchar(basename(file))-3,stop=nchar(basename(file)))=='.rds'){
     print(basename(file))
-    raw=readRDS(file)
-    raw=Seurat::UpdateSeuratObject(raw)
-    rawMDNames=colnames(raw)
+    obj=readRDS(file)
+    obj=Seurat::UpdateSeuratObject(obj)
+    rawMDNames=colnames(obj)
     
     keepCells=!finalRemove[rawMDNames]
-    subraw=raw[,keepCells]
+    objf=obj[,keepCells]
     #Append additional metadata to scRNASeq object
-    subraw@meta.data[['individualID']]=cellDF[rownames(subraw@meta.data),]$individualID
-    Idents(subraw)='predicted.id'
-    mainct<-unique(str_extract(unique(subraw$cell_type_high_resolution),'Exc|Ast|Inh|Mic|Fib|^T|CAMs|SMC|OPC|Oli|Per|End'))
+    objf@meta.data[['individualID']]=cellDF[rownames(objf@meta.data),]$individualID
+    Idents(objf)='predicted.id'
+    mainct<-unique(str_extract(unique(objf$cell_type_high_resolution),'Exc|Ast|Inh|Mic|Fib|^T|CAMs|SMC|OPC|Oli|Per|End'))
+    
+    celltypes=levels(objf)
+    celltypes=celltypes[str_detect(celltypes,paste(mainct,collapse = '|'))]
     #For each  cell type
-    for(hres in unique(Idents(subraw))){
-      hresSubraw=subset(subraw,idents = hres)
-      
-      if(str_detect(hres,paste(mainct,collapse = '|'))&ncol(hresSubraw)>100){
-        message('generating pseudobulk for ',hres)
-        #Pull out cells with high-res cell type
-        bulk=AggregateExpression(hresSubraw, return.seurat = TRUE, slot = "counts", assays = "RNA", group.by = c("individualID"))
+    for(ct in celltypes){
+      message(ct)
+     ncells=sum(objf$predicted.id==ct)
+     
+      if(ncells>100){
         
-        #Append metadata to pseudobulk Seurat object
-        bulkMD=bulk@meta.data
-        #n cells per donor
-        bulkMD$Cells<-table(hresSubraw$individualID)[rownames(bulkMD)]
-        bulkMD$individualID=rownames(bulkMD)
+        objff=subset(objf,idents = ct)
+        objff=CreateSeuratObject(LayerData(objff,'counts'),meta.data =objff@meta.data )
         
-        #add donor level info
-        bulkMD=merge(bulkMD,sampleDF,by='individualID')
-        head(bulkMD)
-        rownames(bulkMD)=bulkMD$individualID
-        bulk=AddMetaData(bulk,bulkMD)
+        ct=make.names(ct)
+        pseudofile=fp(out,ps(ct,'_pseudobulk.csv.gz'))
+        metafile=fp(out,ps(ct,'_meta.csv'))
         
-        #Calculate %mitochondrial DNA, and attach to metadata
-        bulk[['celltype.percent.mt']]=PercentageFeatureSet(bulk,pattern = '^MT-')
-        hresFileName=make.names(gsub('/','-',hres))
-        saveRDS(bulk,fp(out,paste0(hresFileName,'_Pseudobulk.rds')))
-        #Memory management: Delete Seurat objects and free unused memory
-        remove(hresSubraw)
+        
+        if(file.exists(pseudofile)){
+          #sum the count and mtd
+          message('Adding new count for ',ct)
+          
+          counts<-fread(pseudofile)|>melt.data.table(id.vars = 'gene',variable.name = 'individualID')
+          mtd<-fread(metafile)
+          
+          res<-GetPseudo(objff,group.by = 'individualID')
+          counts<-rbind(counts,melt.data.table(data.table(data.frame(res$mat),keep.rownames = 'gene'),id.vars = 'gene',variable.name = 'individualID'))
+          counts<-counts[,.(count=sum(value)),by=.(gene,individualID)]
+          res_mat<-dcast(counts,gene~individualID,value.var = 'count')
+          
+          mtd<-rbind(mtd,res$mtd)
+          mtd<-mtd[,.(avg.mt=sum(avg.mt*n.cells)/sum(n.cells),
+                      med_umis=sum(med_umis*n.cells)/sum(n.cells),
+                      med_genes=sum(med_genes*n.cells)/sum(n.cells),
+                      n.cells=sum(n.cells)
+                      ),by=c('individualID')]
+          
+          fwrite(res_mat,pseudofile)
+          fwrite(mtd,metafile)
+          
+        }else{
+          message('generating pseudobulk for ',ct)
+          #Pull out cells with high-res cell type
+          res<-GetPseudo(objff,group.by = 'individualID')
+          
+          fwrite(data.table(data.frame(res$mat),keep.rownames = 'gene'),pseudofile)
+          fwrite(res$mtd,metafile)
+          
+        }
+        
+        
+        remove(objff)
       }else{
-        message('not enough or not the good cells, skipping ', hres)
+        message('not enough or not the good cells, skipping ', ct)
       }
       
     
       }
     
     #Memory management: Delete Seurat objects and free unused memory
-    remove(raw)
-    remove(subraw)
+    remove(obj)
+    remove(objf)
     gc()
   }
   
 
 }
-
-bulk<-readRDS('../singlecell-brain/outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/Ast_Pseudobulk.rds')
-intersect(bulk$individualID,'R9581837')
-
-files=list.files(out,
-                 pattern = '.rds',full.names = TRUE)
-
-for(file in files){
-  ct=basename(file)|>str_remove('_Pseudobulk.rds')
-  obj<-readRDS(file)
-  
-  fwrite(data.table(data.frame(LayerData(obj,'counts')),keep.rownames = 'gene'),fp(out,ps(ct,'_pseudobulk.csv.gz')))
-  fwrite(obj@meta.data,fp(out,ps(ct,'_meta.csv')))
-  
-}
-
-
 
 

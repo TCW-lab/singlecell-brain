@@ -1,4 +1,4 @@
-out<-'outputs/05-ROSMAP_MIT_WGS/'
+out<-'../singlecell-brain/outputs/05-ROSMAP_MIT_WGS/'
 dir.create(out)
 
 source('../../utils/r_utils.R')
@@ -223,6 +223,17 @@ CreateJobFile(cmd_proj_rel,file = 'scripts/05E-proj_others_donors.qsub',
 )
 RunQsub('scripts/05E-proj_others_donors.qsub',job_name = 'proj_others',wait_for = 'pca_unrel')
 
+#check good / cor with neuropatho one.
+pcs<-fread('../singlecell-brain/outputs/05-ROSMAP_MIT_WGS/all_WGS_proj_in_MITpca/ROSMAP_NIA_WGS.leftnorm.bcftools_qc.plink_qc_no_MIT.pca.projected.txt')
+pcs
+#add indiv id
+specimens<-fread('~/tcwlab/ShareSpace/ROSMAP_Neuropatho/ROSMAP_biospecimen_metadata.csv')
+pcs<-merge(pcs,specimens[,.(IID=specimenID,individualID)])
+ggplot(pcs)+geom_point(aes(x=PC1,y=PC2))
+ggplot(pcs)+geom_point(aes(x=PC2,y=PC3))
+fwrite(pcs,'../singlecell-brain/outputs/05-ROSMAP_MIT_WGS/all_WGS_proj_in_MITpca/ROSMAP_WGS_geno_pcs.csv.gz')
+pcsneu<-merge(pcs,merge(neuropathf,unique(donors_fprs[,.(projid,individualID)])),by='individualID')
+ggplot(pcsneu)+geom_point(aes(x=PC3,y=genoPC3))#okish
 
 
 
