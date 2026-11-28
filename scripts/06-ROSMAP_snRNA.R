@@ -184,31 +184,6 @@ RunQsub()
 #create psuedobulk by this celltype
 CreateJobForRfile('scripts/06C-get_pseudobulk_seaadcelltype.R',nThreads = 28)
 RunQsub(wait_for = 'transfer_seaad_')
-#check
-obj<-readRDS('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/Ast_Pseudobulk.rds')
-
-obj[['RNA']]<-as(obj[['RNA']],Class = 'Assay')
-
-#for all
-dir='outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/'
-files<-list.files(dir,pattern = '.rds')
-
-for(file in fp(dir,files)){
-  obj<-readRDS(file)
-  
-  obj[['RNA']]<-as(obj[['RNA']],Class = 'Assay')
-  saveRDS(obj,file)
-}
-
-dir='outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype//'
-files<-list.files(dir,pattern = '.rds')
-
-for(file in fp(dir,files)){
-  obj<-readRDS(file)
-  
-  obj[['RNA']]<-as(obj[['RNA']],Class = 'Assay')
-  saveRDS(obj,file)
-}
 
                           
 #Pseudobulk by main cell type
