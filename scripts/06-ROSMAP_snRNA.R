@@ -89,91 +89,8 @@ brain_downsampled<-readRDS(file = file.path(out,'ROSMAP_MIT_DLPFC_downsampled_re
 
 DimPlot(brain_downsampled,group.by = 'cell_type',label = T)
 
-#Pseudobulk by main cell type
-out1<-fp(out,'Pseudobulk_main_celltype')
-dir.create(out1)
-#for1
-obj<-readRDS('~/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Seurat_Objects/Astrocytes_Pseudobulk.rds')
-obj<-CreateSeuratObject(obj@assays$RNA@counts,meta.data = obj@meta.data)
-obj=RenameCells(obj,new.names = obj$x)
-head(obj[[]])
-mtd<-data.table(obj@meta.data)
 
-mtdf<-mtd[,.(x,Cells,Reads.Cell, Features.Cell, percent.mt,Astrocytes,Immune_cells,Inhibitory_neurons,
-       Oligodendrocytes,OPCs,Vasculature_cells,Excitatory_neurons,projid)]
-mtdg<-mtd[,.SD,.SDcols = c('x',paste0('PC',1:20))]
-mtd<-merge(mtdf,mtdg)
-mtd[,individualID:=x]
-obj@meta.data<-data.frame(mtd,row.names = 'x')[colnames(obj),]
-
-saveRDS(obj,fp(out1,'Astrocytes_Pseudobulk.rds'))
-
-#for all
-pseudo_files<-list.files('~/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Seurat_Objects/',pattern = '.rds',full.names = T)
-pseudo_files<-pseudo_files[!str_detect(basename(pseudo_files),'set[1-3]')]
-for(f in pseudo_files){
-  message(basename(f))
-  obj<-readRDS(f)
-  obj<-CreateSeuratObject(obj@assays$RNA@counts,meta.data = obj@meta.data)
-  obj=RenameCells(obj,new.names = obj$x)
-  head(obj[[]])
-  mtd<-data.table(obj@meta.data)
-  
-  mtdf<-mtd[,.(x,Cells,Reads.Cell, Features.Cell, percent.mt,Astrocytes,Immune_cells,Inhibitory_neurons,
-               Oligodendrocytes,OPCs,Vasculature_cells,Excitatory_neurons,projid)]
-  mtdg<-mtd[,.SD,.SDcols = c('x',paste0('PC',1:20))]
-  mtd<-merge(mtdf,mtdg)
-  mtd[,individualID:=x]
-  obj@meta.data<-data.frame(mtd,row.names = 'x')[colnames(obj),]
-  
-  saveRDS(obj,fp(out1,basename(f)))
-  
-}
-
-readRDS('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/Astrocytes_Pseudobulk.rds')@meta.data
-readRDS('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/Seurat_Objects/Ast.CHI3L1_Pseudobulk.rds')@meta.data
-
-#true prop
-pseudo_files<-list.files('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/',pattern = '.rds',full.names = T)
-
-props<-rbindlist(lapply(pseudo_files, function(f){
-  ct=basename(f)|>str_remove('_Pseudobulk.rds')
-  obj=readRDS(f)
-  data.table(individualID=colnames(obj),
-             n.cells=obj@meta.data[[ct]],
-             cell_type=ct)
-  
-}),fill = T)
-props[,n.cells.sample:=sum(n.cells),by='individualID']
-props[,pct.cells:=n.cells/n.cells.sample]
-ggplot(props)+geom_boxplot(aes(y=cell_type,x=pct.cells))+theme_bw()
-
-fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/true_proportions.csv.gz')
-
-
-
-#by subtypes
-#get suntype pseudobulk
-CreateJobForRfile('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',nThreads = 16)
-RunQsub('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',job_name = 'highressnMIT')
-
-#true prop
-pseudo_files<-list.files('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/Seurat_Objects/',pattern = '.rds',full.names = T)
-
-props<-rbindlist(lapply(pseudo_files, function(f){
-  obj=readRDS(f)
-  data.table(individualID=colnames(obj),
-             n.cells=obj$Cells,
-             cell_type=basename(f)|>str_remove('_Pseudobulk.rds'))
-  
-}),fill = T)
-props[,n.cells.sample:=sum(n.cells),by='individualID']
-props[,pct.cells:=n.cells/n.cells.sample]
-ggplot(props)+geom_boxplot(aes(y=cell_type,x=pct.cells))+theme_bw()
-
-fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/true_proportions.csv.gz')
-
-# annotate with SEA-AD ref####
+                          # annotate with SEA-AD ref####
 dlpfc_ref<-readRDS('outputs/01-SEAAD_data/DLPFC/all_celltype_qc_small_50k.rds')
 dlpfc_ref
 dlpfc_ref <- NormalizeData(dlpfc_ref)
@@ -234,11 +151,10 @@ u2<-DimPlot(dlpfc,group.by='cell_type_high_resolution',label=T)+
 u1+u2
 
 #ok
-
-
 #annotate others cells
 #transfer label
-#try by main celltype for 1
+# by main celltype 
+#test for Inh
 inh<-readRDS('~/tcwlab/ShareSpace/MIT_ROSMAP_Multiomics/Inhibitory_neurons.rds')
 dlpfc.anchors <- FindTransferAnchors(reference = dlpfc, query = inh, dims = 1:50,
                                      reference.reduction = "pca")
@@ -294,7 +210,76 @@ for(file in fp(dir,files)){
   saveRDS(obj,file)
 }
 
+                          
+#Pseudobulk by main cell type
+out1<-fp(out,'Pseudobulk_main_celltype')
+dir.create(out1)
+#for1
+obj<-readRDS('~/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Seurat_Objects/Astrocytes_Pseudobulk.rds')
+obj<-CreateSeuratObject(obj@assays$RNA@counts,meta.data = obj@meta.data)
+obj=RenameCells(obj,new.names = obj$x)
+head(obj[[]])
+mtd<-data.table(obj@meta.data)
+
+mtdf<-mtd[,.(x,Cells,Reads.Cell, Features.Cell, percent.mt,Astrocytes,Immune_cells,Inhibitory_neurons,
+       Oligodendrocytes,OPCs,Vasculature_cells,Excitatory_neurons,projid)]
+mtdg<-mtd[,.SD,.SDcols = c('x',paste0('PC',1:20))]
+mtd<-merge(mtdf,mtdg)
+mtd[,individualID:=x]
+obj@meta.data<-data.frame(mtd,row.names = 'x')[colnames(obj),]
+
+saveRDS(obj,fp(out1,'Astrocytes_Pseudobulk.rds'))
+
+#for all
+pseudo_files<-list.files('~/tcwlab/LabMember/acandib/APOE_Ab/Pseudobulk_QC/Seurat_Objects/',pattern = '.rds',full.names = T)
+pseudo_files<-pseudo_files[!str_detect(basename(pseudo_files),'set[1-3]')]
+for(f in pseudo_files){
+  message(basename(f))
+  obj<-readRDS(f)
+  obj<-CreateSeuratObject(obj@assays$RNA@counts,meta.data = obj@meta.data)
+  obj=RenameCells(obj,new.names = obj$x)
+  head(obj[[]])
+  mtd<-data.table(obj@meta.data)
+  
+  mtdf<-mtd[,.(x,Cells,Reads.Cell, Features.Cell, percent.mt,Astrocytes,Immune_cells,Inhibitory_neurons,
+               Oligodendrocytes,OPCs,Vasculature_cells,Excitatory_neurons,projid)]
+  mtdg<-mtd[,.SD,.SDcols = c('x',paste0('PC',1:20))]
+  mtd<-merge(mtdf,mtdg)
+  mtd[,individualID:=x]
+  obj@meta.data<-data.frame(mtd,row.names = 'x')[colnames(obj),]
+  
+  saveRDS(obj,fp(out1,basename(f)))
+  
+}
+
+readRDS('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_main_celltype/Astrocytes_Pseudobulk.rds')@meta.data
+readRDS('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/Seurat_Objects/Ast.CHI3L1_Pseudobulk.rds')@meta.data
+
+
+#by subtypes
+#get suntype pseudobulk
+CreateJobForRfile('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',nThreads = 16)
+RunQsub('/projectnb/tcwlab/LabMember/adpelle1/projects/singlecell-brain/scripts/06A-get_pseudobulk_highres.R',job_name = 'highressnMIT')
+
 #true prop
+pseudo_files<-list.files('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/Seurat_Objects/',pattern = '.rds',full.names = T)
+
+props<-rbindlist(lapply(pseudo_files, function(f){
+  obj=readRDS(f)
+  data.table(individualID=colnames(obj),
+             n.cells=obj$Cells,
+             cell_type=basename(f)|>str_remove('_Pseudobulk.rds'))
+  
+}),fill = T)
+props[,n.cells.sample:=sum(n.cells),by='individualID']
+props[,pct.cells:=n.cells/n.cells.sample]
+ggplot(props)+geom_boxplot(aes(y=cell_type,x=pct.cells))+theme_bw()
+
+fwrite(props,'outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_highRes_QC/true_proportions.csv.gz')
+
+
+
+# proportion of cell types
 pseudo_files<-list.files('outputs/06-ROSMAP_MIT_snRNA/Pseudobulk_celltype/',pattern = '.rds',full.names = T)
 
 props<-rbindlist(lapply(pseudo_files, function(f){
